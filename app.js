@@ -23,16 +23,16 @@ part: 1
 [place=street time=blood who=leo,hollow do=strike,hit mood=angry fx=versus,aura:blue@leo,slash cam=spin] And I did not hold back.
 [place=street time=night who=leo do=turn mood=shock fx=giant,calm says=spirit cam=behind] "You opened the wrong door."`
 let busy=false,stop=false,url=null,out=null
-const setText=t=>{let m={meta:{},lines:[],chars:[]};try{m=readStory(t)}catch{};extra=Object.fromEntries(Object.entries(m.meta).filter(([k])=>!['title','series','part','music','voice','language','captions'].includes(k)&&m.meta[k]));$('title').value=m.meta.title||'';$('series').value=m.meta.series||'';$('part').value=m.meta.part||'';$('tune').value=m.meta.music||'dark';$('lang').value=m.lines.lang||'en';if(m.meta.captions)$('caps').checked=!/^(off|no|none)$/i.test(m.meta.captions);$('teller').value=m.meta.voice||($('teller').value==='mine'?'mine':'classic');if(!$('teller').value)$('teller').value='classic';$('story').value=[...m.chars.map(c=>c.line),...m.lines].join('\n');changed()}
+const setText=t=>{let m={meta:{},lines:[],chars:[]};try{m=readStory(t)}catch{};extra=Object.fromEntries(Object.entries(m.meta).filter(([k])=>!['title','series','part','music','voice','language','captions','country','rarity','odds','rarity_scene'].includes(k)&&m.meta[k]));$('title').value=m.meta.title||'';$('series').value=m.meta.series||'';$('part').value=m.meta.part||'';for(const k of ['country','rarity','odds','rarity_scene'])$(k).value=m.meta[k]||'';if($('rarity').value){$('more').open=true;$('birthbox').open=true;}$('tune').value=m.meta.music||'dark';$('lang').value=m.lines.lang||'en';if(m.meta.captions)$('caps').checked=!/^(off|no|none)$/i.test(m.meta.captions);$('teller').value=m.meta.voice||($('teller').value==='mine'?'mine':'classic');if(!$('teller').value)$('teller').value='classic';$('story').value=[...m.chars.map(c=>c.line),...m.lines].join('\n');changed()}
 let extra={},mended=[];const one=x=>x.replace(/\s+/g,' ').trim()
-function full(){const m={...extra,title:one($('title').value),series:one($('series').value),part:$('series').value.trim()?($('part').value||'1'):'',music:$('tune').value==='dark'?'':$('tune').value,voice:$('teller').value==='classic'?'':$('teller').value,language:$('lang').value==='en'?'':$('lang').value,captions:$('caps').checked?'':'off'};return Object.entries(m).filter(([,v])=>v).map(([k,v])=>`${k}: ${v}`).join('\n')+'\n---\n'+$('story').value}
+function full(){const m={...extra,country:one($('country').value),rarity:$('rarity').value,odds:one($('odds').value),rarity_scene:$('rarity_scene').value,title:one($('title').value),series:one($('series').value),part:$('series').value.trim()?($('part').value||'1'):'',music:$('tune').value==='dark'?'':$('tune').value,voice:$('teller').value==='classic'?'':$('teller').value,language:$('lang').value==='en'?'':$('lang').value,captions:$('caps').checked?'':'off'};return Object.entries(m).filter(([,v])=>v).map(([k,v])=>`${k}: ${v}`).join('\n')+'\n---\n'+$('story').value}
 // what was repaired in the story, in plain words
 function told_(n){const b=$('mended');b.hidden=!n.length;if(!n.length)return;b.textContent='Your story works. Small fixes: '+n.slice(0,4).join(', ')+(n.length>4?` and ${n.length-4} more`:'')+'.'}
 function changed(){const t=$('story').value.trim();if(!t){$('count').textContent='';return}try{const {meta,lines,chars,notes}=readStory(full());told_(notes.length?notes:mended);if(lines.lang!==$('lang').value){$('lang').value=lines.lang;langs?.()}const n=time(direct(lines,chars),meta);$('count').textContent=`About ${Math.round(n)} seconds`+(n>60?'. Shorter stories usually hold people better.':'')}catch(e){$('count').textContent=e.message}clearTimeout(rt);rt=setTimeout(()=>{mine?.refresh();people()},250)}
 var rt,mine,studio,whoBox,builder,home;let st;let langs;const typed=()=>{changed();clearTimeout(st);$('saved').textContent='';st=setTimeout(()=>{store.set('draft',full());$('saved').textContent='Saved in this browser'},500)}
 // The last choice counts: "No music" takes away a music file that was picked before.
 $('tune').addEventListener('input',()=>{if($('tune').value==='none')$('music').value=''})
-for(const k of ['title','series','part','tune','teller','lang','story','caps'])$(k).addEventListener('input',typed)
+for(const k of ['title','series','part','tune','teller','lang','story','caps','country','rarity','odds','rarity_scene'])$(k).addEventListener('input',typed)
 addEventListener('pagehide',()=>store.set('draft',full()))
 STARTERS.forEach(([n],i)=>$('starter').add(new Option(n,i)));$('starter').add(new Option('Empty page','x'))
 $('starter').selectedIndex=store.get('draft')?-1:0
@@ -45,7 +45,7 @@ $('story').addEventListener('input',()=>mended=[],true)
 $('story').addEventListener('input',e=>{store.set('mine',true);whole(/paste|drop/i.test(e.inputType||''))})
 // Clear empties the story and its title. The voice, the language and the music stay. Undo swaps back, so nothing is lost by accident.
 let gone=null;const shown=()=>{store.set('draft',full());mine?.refresh();builder?.refresh();$('cundo').hidden=true}
-$('clear').onclick=()=>{if(!$('story').value.trim()&&!$('title').value.trim())return $('clearsay').textContent='The story box is already empty.';gone={text:full(),mine:store.get('mine')};extra={};for(const k of ['title','series','part','story'])$(k).value='';$('starter').selectedIndex=-1;store.set('mine',false);$('unclear').hidden=false;$('clearsay').textContent='The story is cleared.';$('saved').textContent='';changed();shown();hit('cleared','Cleared the story')}
+$('clear').onclick=()=>{if(!$('story').value.trim()&&!$('title').value.trim())return $('clearsay').textContent='The story box is already empty.';gone={text:full(),mine:store.get('mine')};extra={};for(const k of ['title','series','part','story','country','rarity','odds','rarity_scene'])$(k).value='';$('starter').selectedIndex=-1;store.set('mine',false);$('unclear').hidden=false;$('clearsay').textContent='The story is cleared.';$('saved').textContent='';changed();shown();hit('cleared','Cleared the story')}
 $('unclear').onclick=()=>{if(!gone)return;const now=$('story').value.trim()?{text:full(),mine:store.get('mine')}:null;setText(gone.text);store.set('mine',gone.mine);gone=now;$('unclear').hidden=!now;$('clearsay').textContent='Your story is back.';shown()}
 setText(store.get('draft')||FIRST)
 // A link like /?story=51#make opens that starter story. A story that somebody wrote is only replaced after a yes.
@@ -87,7 +87,7 @@ for(const k of ['ask','askfight','askown','look'])$(k)?.addEventListener('click'
 // Somebody who cannot wait for the voice still gets a video, with captions and music.
 let quiet=false,skip=false,waiting;$('skip').onclick=()=>{if(busy){skip=true;$('skipbox').hidden=true;say('Going on without the voice…')}else{quiet=true;hit('without-voice','Made it without the voice');$('go').onclick().finally(()=>quiet=false)}}
 let step='',told=0;addEventListener('pagehide',()=>{if(busy&&step)hit('left-while-'+step,'Left the page: '+step)})
-const NAME=document.title,tab=t=>document.title=t?t+' | SpiritReels':NAME
+const NAME=document.title,tab=t=>document.title=t?t+' | Brobloxia Studios':NAME
 $('go').onclick=async()=>{if(!$('story').value.trim())return say('Write a story first.',true);if(!able){hit('cannot-make-'+('VideoEncoder' in window?'no-video-type':'no-encoder'),'This browser cannot save videos');return say(whyNot(),true)}if(!room()){limits();return say($('left').textContent,true)}if(mine.recording())return say('Finish your recording first.',true);try{const r=readStory(full());direct(r.lines,r.chars)}catch(e){return say(e.message,true)}
   if(!await gate())return say('Give a star rating to make your next video.');const voice=await mine.take();lock(true,'video');$('early').textContent='';if(!voice.full&&!quiet)warm($('lang').value,full());await askSubscribe();hit('make-video','Pressed Make my video');bar(0);$('done').hidden=true;const t0=performance.now();let p0=0,wake=null,live=null,v0=null;$('skipbox').hidden=true
   const next=s=>{if(step!==s){step=s;if(busy)tabbed.set('busy','video-'+s);hit('step-'+s,'Reached: '+s)}},seen=c=>{if(!live){live=document.createElement('canvas');live.width=270;live.height=480;show(live);$('stage').scrollIntoView({block:'nearest',behavior:'smooth'})}live.getContext('2d').drawImage(c,0,0,270,480)}
@@ -123,7 +123,8 @@ look: ${Object.keys(LOOKS).join(', ')} (optional, where each person looks)
 back: ${BACKS.join(', ')} (optional, people in the background; backdo is their action and backmood their mood)
 fx: ${FXW.join(', ')}, none. spirit, aura, hands (glowing hands) and shield need a colour and a character. Colours: ${COLORS.join(', ')}
 cam: ${CAMERAS.join(', ')}
-item: ${ITEMW.join(', ')} (a thing the person holds, wears or stands next to; only when the story has it). A colour and an owner are optional: item=sword:red@leo. Write it on every line where it should be seen.
+item: ${ITEMW.join(', ')} (a thing the person holds, wears or stands next to; only when the story has it). A colour and an owner are optional: item=sword:red@leo. Write it on every line where it should be seen. item=dumpling@leo adds the original golden collectible mascot.
+For a verified Birth Lottery story, optionally put country: NAME, rarity: common/uncommon/rare/epic/legendary/mythic/divine, odds: PERCENT OR FRACTION, and rarity_scene: 2 (or another scene number) on separate lines above ---. Do not narrate the odds unless requested. Do not invent demographic statistics.
 
 Reply with the story text only.`
 $('rate').onclick=async()=>{if(await review())$('rate').textContent='Thank you for your review'}
@@ -155,10 +156,10 @@ part: 1
 [place=street time=blood who=rex,leo do=launch,kick mood=shock,angry fx=versus,slow,aura:purple@leo cam=side hold=2.4]
 
 ${WORDS}`)
-$('ask').onclick=e=>copy(e.target,`Write a 35 to 50 second supernatural anime-style story for a vertical video with block characters. My idea: [WRITE YOUR IDEA HERE]
+$('ask').onclick=e=>copy(e.target,`Write a 45 to 60 second cinematic, original animated story for a vertical video with block characters. My idea: [WRITE YOUR IDEA HERE]
 
 Rules:
-- First line is a hook. Short, simple sentences. 14 to 20 lines. End on a cliffhanger.
+- First line is a hook. Short, natural sentences. 14 to 20 lines. Use suspense, humor, or emotion as appropriate and finish with a satisfying payoff or earned cliffhanger.
 - Original characters and story only. Do not use names from existing anime or games.
 - Every line starts with directions in square brackets, then what is said. Speech goes in "quotes" and the line needs says=NAME.
 - A line with action and no words needs hold=1.5 (seconds).

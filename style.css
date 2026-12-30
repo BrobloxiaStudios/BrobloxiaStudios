@@ -3,7 +3,7 @@
 @font-face{font-family:Poppins;font-weight:800;src:url(vendor/poppins-devanagari-800-normal.woff2);font-display:swap;unicode-range:U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+20B9,U+25CC,U+A830-A839,U+A8E0-A8FF}
 @font-face{font-family:Inter;font-weight:400;src:url(vendor/inter-latin-400-normal.woff2);font-display:swap}
 @font-face{font-family:Inter;font-weight:600;src:url(vendor/inter-latin-600-normal.woff2);font-display:swap}
-:root{color-scheme:dark;--bg:#0c1022;--panel:#151b36;--line:#2c3560;--text:#eef0fb;--soft:#aeb6d8;--yellow:#ffe14a;--purple:#c39bff;--bad:#ff9d94}
+:root{color-scheme:dark;--bg:#201a19;--panel:#302624;--line:#5c4941;--text:#fff5e6;--soft:#d3c0af;--yellow:#ffd28a;--purple:#d5c1ef;--bad:#ffaaa0}
 *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:76px}body{margin:0;background:var(--bg);color:var(--text);font:400 17px/1.55 Inter,system-ui,sans-serif}
 h1,h2,.logo{font-family:Poppins,system-ui,sans-serif;font-weight:800;line-height:1.08;letter-spacing:-.02em;text-wrap:balance}h1{font-size:clamp(2.3rem,5.4vw,4.3rem);margin:0 0 20px}h2{font-size:clamp(1.6rem,3vw,2.2rem);margin:0 0 20px}
 a{color:var(--yellow)}p{margin:0 0 16px}.small{font-size:15px;color:var(--soft)}
