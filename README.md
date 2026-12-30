@@ -1,4 +1,6 @@
-# SpiritReels
+# Brobloxia Studios
+
+A customized fork of [SpiritReels](https://github.com/Aryanbhagat23/SpiritReels). Original upstream authorship and GPL-3.0 license are retained.
 
 **Write a story. Get an animated Short.**
 
@@ -6,7 +8,30 @@ Type a script, press one button, and SpiritReels makes a vertical 1080 × 1920 v
 
 ![A scene from a video made with SpiritReels](media/sample.jpg)
 
-**[Open the website](https://spiritreels.app/)**
+**[Original SpiritReels website](https://spiritreels.app/)**
+
+## Brobloxia Studio tools
+
+- Warm, neutral studio colors and subtly warmer day/dusk lighting. Captions are white with a dark outline, with rarity words highlighted in gold, and positioned left of the right-hand Shorts controls.
+- Character builder additions: `style=curtain` (center-part fringe), `style=sleek` (long straight hair), `extra=cartoon` (minimal expressive face, including a surprised open mouth), plus `cream`, `cocoa`, `sage`, `slate`, `sand`, and `lavender` colors. Existing character designs remain available.
+- An original golden collectible dumpling prop: `item=dumpling@leo`, or replace `leo` with your character name. Use it on each scene where it should appear.
+- Birth Lottery: enter country, rarity, odds and the reveal scene under More choices, or paste the following example. No odds are calculated or spoken; supply your own verified estimates. The graphic appears during the chosen shot, and tiers can be common, uncommon, rare, epic, legendary, mythic or divine. Odds and country are optional only when the feature is off.
+
+```text
+title: Birth Lottery — South Korea
+country: South Korea
+rarity: epic
+odds: 0.186% · 1 in 538
+rarity_scene: 2
+music: none
+character: jin skin=light hair=black style=curtain eyes=brown wear=hoodie top=sage legs=slate voice=boy
+---
+[place=street time=day who=jin do=stand mood=shock cam=close] What if your birthplace was chosen at random?
+[place=street time=dusk who=jin do=cheer mood=happy cam=wide item=dumpling@jin] You unlocked South Korea. Epic rarity!
+[place=school time=day who=jin do=walk mood=happy cam=wide] Every day could be a new adventure.
+```
+
+The sample numbers are illustrative user-supplied estimates, not a demographic dataset. Verify them for your video's reference year. This fork retains unlimited local video creation (`VIDEOS=0`); actual output speed and resolution depend on the browser/device.
 
 ## Put your own copy online (free)
 
